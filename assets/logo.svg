@@ -1,23 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="logoTitle">
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="logoTitle logoDesc">
   <title id="logoTitle">LiteLLM Gemini Cascade logo</title>
+  <desc id="logoDesc">A carved metallic hexagonal emblem on a dark rounded plaque.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="0.5" stop-color="#818cf8"/>
-      <stop offset="1" stop-color="#c084fc"/>
+    <radialGradient id="logoBg" cx="50%" cy="18%" r="82%">
+      <stop offset="0" stop-color="#23262b"/>
+      <stop offset="0.5" stop-color="#101216"/>
+      <stop offset="1" stop-color="#070809"/>
+    </radialGradient>
+    <linearGradient id="plaque" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1c20"/>
+      <stop offset="0.52" stop-color="#101216"/>
+      <stop offset="1" stop-color="#08090b"/>
     </linearGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#747981"/>
+      <stop offset="0.28" stop-color="#3a3d43"/>
+      <stop offset="0.7" stop-color="#202227"/>
+      <stop offset="1" stop-color="#555960"/>
     </linearGradient>
+    <linearGradient id="metal" x1="0.05" y1="0" x2="0.92" y2="1">
+      <stop offset="0" stop-color="#7a7f86"/>
+      <stop offset="0.18" stop-color="#5a5e65"/>
+      <stop offset="0.46" stop-color="#3a3e44"/>
+      <stop offset="0.72" stop-color="#202227"/>
+      <stop offset="1" stop-color="#0d0e10"/>
+    </linearGradient>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.6"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
-  <rect x="8" y="8" width="240" height="240" rx="48" fill="none" stroke="#ffffff" stroke-opacity="0.16"/>
-  <rect x="8" y="8" width="240" height="120" rx="48" fill="url(#shine)"/>
-  <path d="M146 34 L80 146 H125 L104 222 L178 106 H133 Z" fill="#ffffff"/>
-  <g fill="#ffffff" opacity="0.55">
-    <rect x="72" y="228" width="28" height="8" rx="4"/>
-    <rect x="112" y="228" width="28" height="8" rx="4"/>
-    <rect x="152" y="228" width="28" height="8" rx="4"/>
+
+  <rect width="256" height="256" rx="56" fill="url(#logoBg)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+  <ellipse cx="128" cy="218" rx="82" ry="10" fill="url(#groundShadow)"/>
+
+  <g transform="translate(128 128) scale(1.55) translate(-640 -94)">
+    <rect x="568" y="22" width="144" height="144" rx="34" fill="url(#plaque)" stroke="url(#rim)" stroke-width="1.2"/>
+    <rect x="569.7" y="23.7" width="140.6" height="140.6" rx="32.4" fill="none" stroke="#ffffff" stroke-opacity="0.055"/>
+    <rect x="576" y="30" width="128" height="128" rx="28" fill="none" stroke="#000000" stroke-opacity="0.35"/>
+
+    <path d="M644 44 L694 70 L694 122 L644 148 L594 122 L594 70 Z" fill="#050607" opacity="0.72"/>
+    <path d="M640 40 L690 66 L690 118 L640 144 L590 118 L590 66 Z" fill="url(#metal)"/>
+    <path d="M640 40 L690 66 L682 70 L640 48 L598 70 L590 66 Z" fill="#b9bdc2" opacity="0.22"/>
+    <path d="M590 66 L590 118 L598 114 L598 70 Z" fill="#8c9197" opacity="0.12"/>
+    <path d="M690 66 L690 118 L682 114 L682 70 Z" fill="#000000" opacity="0.55"/>
+    <path d="M590 118 L640 144 L690 118 L682 114 L640 136 L598 114 Z" fill="#000000" opacity="0.42"/>
+
+    <path d="M650 64 L676 70 Q686 73 686 82 L686 100 Q686 108 678 111 L662 115 L650 110 Q642 106 642 96 L642 78 Q642 68 650 64 Z" fill="#181b1f" stroke="#050607" stroke-opacity="0.95" stroke-width="1"/>
+    <path d="M642 78 L648 80 L648 95 L642 96 Z" fill="#2a2e34" opacity="0.8"/>
+    <path d="M650 64 L676 70 L674 76 L654 71 Z" fill="#3a3e44" opacity="0.65"/>
+    <path d="M686 82 L686 100 L680 98 L680 84 Z" fill="#000000" opacity="0.8"/>
+    <path d="M654 71 L674 76 Q680 78 680 84 L680 98 Q680 104 674 106 L662 109 L654 105 Q648 102 648 95 L648 80 Q648 74 654 71 Z" fill="#0b0c0e"/>
+    <path d="M658 77 L672 81 Q676 83 676 87 L676 96 Q676 100 672 102 L662 104 L658 101 Q654 99 654 94 L654 84 Q654 80 658 77 Z" fill="#020303"/>
+    <path d="M652 100 L676 94 L676 100 L662 105 Z" fill="#33373d" opacity="0.65"/>
+    <path d="M652 100 L676 94" fill="none" stroke="#e6e8ea" stroke-opacity="0.2" stroke-width="0.8"/>
+    <path d="M650 64 L676 70" fill="none" stroke="#f2f3f4" stroke-opacity="0.42" stroke-width="1.1"/>
+    <path d="M642 78 L642 96" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="0.9"/>
+    <path d="M642 96 L650 110" fill="none" stroke="#000000" stroke-opacity="0.8" stroke-width="1.2"/>
+    <path d="M654 71 L674 76" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.9"/>
+    <path d="M648 80 L648 95" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.8"/>
+    <path d="M658 77 L672 81" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.7"/>
+    <path d="M686 82 L686 100" fill="none" stroke="#000000" stroke-opacity="0.9" stroke-width="1"/>
+    <path d="M662 115 L678 111" fill="none" stroke="#000000" stroke-opacity="0.75" stroke-width="1"/>
+
+    <path d="M640 40 L590 66 L590 118" fill="none" stroke="#f2f3f4" stroke-opacity="0.35" stroke-width="1.2"/>
+    <path d="M690 66 L690 118 L640 144" fill="none" stroke="#000000" stroke-opacity="0.6" stroke-width="1.4"/>
+    <path d="M690 66 L690 118" fill="none" stroke="#aeb3b9" stroke-opacity="0.15" stroke-width="0.8"/>
+    <path d="M590 118 L640 144 L690 118" fill="none" stroke="#aeb3b9" stroke-opacity="0.18" stroke-width="0.8"/>
+    <path d="M640 48 L682 70 L682 114 L640 136 L598 114 L598 70 Z" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+    <path d="M640 48 L682 70 L682 114 L640 136" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="0.8"/>
   </g>
 </svg>
