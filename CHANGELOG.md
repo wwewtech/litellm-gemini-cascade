@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to this project will be documented in this file.
 
@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- Integration tests against the real LiteLLM proxy and a deterministic fake upstream.
+- `cascade_doctor.py` for config, environment, cache, and live-proxy checks.
+- Proxy-overhead benchmark (`benchmarks/bench_proxy.py`) and measured results.
+- MkDocs Material documentation site with GitHub Pages workflow.
+- GHCR multi-arch release workflow with provenance, SBOM, and source checksums.
+- Python 3.10/3.13 CI compatibility matrix and coverage gate.
+
+### Changed
+
+- Unit tests now run under pytest with branch coverage instead of unittest discovery.
+- README and contributing guides document the doctor, benchmark, docs, and GHCR image.
+
+### Fixed
+
+- Integration test harness now terminates Windows process trees and releases log handles.
 
 ## [1.0.0] - 2026-12-04
 

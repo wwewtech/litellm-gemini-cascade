@@ -28,8 +28,10 @@ jobs:
           pip install -r requirements-dev.txt
       - name: Ruff
         run: python -m ruff check .
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
+      - name: Run unit tests with coverage
+        run: >-
+          python -m pytest tests -m "not integration"
+          --cov=generate_config --cov=cascade_doctor --cov-report=term-missing
       - name: Generate multi-key config
         run: python generate_config.py --keys 6 --output config.generated.ci.yaml
       - name: Validate generated YAML
@@ -39,6 +41,41 @@ jobs:
           assert len(d['model_list']) == 24, len(d['model_list']);
           assert sorted({m['litellm_params']['order'] for m in d['model_list']}) == [1,2,3,4];
           print('generated config OK')"
+
+  compatibility:
+    name: Python compatibility
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Run unit tests
+        run: python -m pytest tests -m "not integration"
+
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install proxy and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run integration tests
+        run: python -m pytest tests/integration -v -m integration
 
   audit:
     name: Dependency audit

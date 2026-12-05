@@ -24,3 +24,6 @@ Thumbs.db
 
 # Generated multi-key configs (contain env references, not secrets)
 config.generated*.yaml
+
+# Built docs
+site/

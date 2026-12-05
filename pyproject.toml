@@ -7,7 +7,22 @@ select = ["E", "F", "I", "UP", "B"]
 ignore = ["E501"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["generate_config"]
+known-first-party = ["cascade_doctor", "generate_config"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/test_generate_config.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: starts the demo upstream and the real LiteLLM proxy",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["generate_config", "cascade_doctor"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80

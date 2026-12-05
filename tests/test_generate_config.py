@@ -1,9 +1,10 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -104,6 +105,47 @@ class RenderTests(unittest.TestCase):
         text = generate_config.render(2)
         self.assertNotIn("AQ.", text)
         self.assertNotIn("AIza", text)
+
+
+class CommandLineTests(unittest.TestCase):
+    def test_main_writes_explicit_key_count(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "config.yaml"
+            argv = [
+                "generate_config.py",
+                "--keys",
+                "2",
+                "--output",
+                str(output),
+            ]
+            with mock.patch.object(sys, "argv", argv):
+                self.assertEqual(generate_config.main(), 0)
+            data = yaml.safe_load(output.read_text(encoding="utf-8"))
+            self.assertEqual(len(data["model_list"]), 8)
+
+    def test_main_reads_keys_from_env(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = Path(tmp) / ".env"
+            env.write_text("GEMINI_API_KEY_1=AQ.one\n", encoding="utf-8")
+            output = Path(tmp) / "config.yaml"
+            argv = [
+                "generate_config.py",
+                "--keys",
+                "auto",
+                "--env",
+                str(env),
+                "--output",
+                str(output),
+            ]
+            with mock.patch.object(sys, "argv", argv):
+                self.assertEqual(generate_config.main(), 0)
+            data = yaml.safe_load(output.read_text(encoding="utf-8"))
+            self.assertEqual(len(data["model_list"]), 4)
+
+    def test_missing_env_file_exits(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit):
+                generate_config.keys_from_env(Path(tmp) / "missing.env")
 
 
 class CheckedInConfigTests(unittest.TestCase):

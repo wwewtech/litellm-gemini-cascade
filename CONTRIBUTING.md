@@ -40,11 +40,24 @@ docker compose up -d --build
 
 ```powershell
 .\.venv\Scripts\python -m ruff check .
-.\.venv\Scripts\python -m unittest discover -s tests -v
+.\.venv\Scripts\python -m pytest tests -m "not integration" --cov=generate_config --cov=cascade_doctor
+.\.venv\Scripts\python -m pytest tests/integration -v -m integration
+.\.venv\Scripts\python cascade_doctor.py --offline
 .\.venv\Scripts\litellm --config config.yaml --validate_config
 .\.venv\Scripts\python generate_config.py --keys 6 --output config.generated.test.yaml
 .\.venv\Scripts\litellm --config config.generated.test.yaml --validate_config
 .\.venv\Scripts\python -m pip_audit -r requirements.txt
+```
+
+Integration tests start the deterministic `demo/fake_gemini.py` upstream and a
+real LiteLLM proxy on free local ports; they do not need a Gemini key.
+
+Docs:
+
+```powershell
+.\.venv\Scripts\pip install -r requirements-docs.txt
+.\.venv\Scripts\python -m mkdocs serve
+.\.venv\Scripts\python -m mkdocs build --strict
 ```
 
 Delete `config.generated.test.yaml` afterwards.

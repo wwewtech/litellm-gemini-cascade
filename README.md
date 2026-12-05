@@ -1,23 +1,26 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="assets/banner.svg" alt="LiteLLM Gemini Cascade" width="100%" />
 
 [![CI](https://github.com/wwewtech/litellm-gemini-cascade/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wwewtech/litellm-gemini-cascade/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![LiteLLM 1.110.2](https://img.shields.io/badge/LiteLLM-1.110.2-green.svg)](https://github.com/BerriAI/litellm)
+[![LiteLLM 1.111.1](https://img.shields.io/badge/LiteLLM-1.111.1-green.svg)](https://github.com/BerriAI/litellm)
 [![Docker ready](https://img.shields.io/badge/Docker-ready-2496ED.svg?logo=docker&logoColor=white)](docker-compose.yml)
+[![GHCR](https://img.shields.io/badge/GHCR-package-2496ED.svg?logo=github)](https://github.com/wwewtech/litellm-gemini-cascade/pkgs/container/litellm-gemini-cascade)
+[![Docs](https://img.shields.io/badge/docs-live-6f42c1.svg)](https://wwewtech.github.io/litellm-gemini-cascade/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Discussions](https://img.shields.io/badge/Discussions-open-6f42c1.svg?logo=github)](https://github.com/wwewtech/litellm-gemini-cascade/discussions)
 
 **One OpenAI-compatible endpoint. Four Gemini tiers. Optional multi-key failover.**
 
-<a href="#quick-start">Quick start</a> ·
-<a href="#docker">Docker</a> ·
-<a href="#configuration">Configuration</a> ·
-<a href="#optional-multi-key-mode">Multi-key</a> ·
-<a href="#client-integration">Examples</a> ·
-<a href="#security">Security</a> ·
+<a href="#quick-start">Quick start</a> В·
+<a href="#docker">Docker</a> В·
+<a href="https://wwewtech.github.io/litellm-gemini-cascade/">Docs</a> В·
+<a href="#configuration">Configuration</a> В·
+<a href="#optional-multi-key-mode">Multi-key</a> В·
+<a href="#client-integration">Examples</a> В·
+<a href="#security">Security</a> В·
 <a href="CONTRIBUTING.md">Contributing</a>
 
 </div>
@@ -37,6 +40,8 @@
 
 This is a bring-your-own-key (BYOK) tool. It does not create accounts, projects, or keys for you. One Gemini API key is enough to start.
 
+Full documentation: **[wwewtech.github.io/litellm-gemini-cascade](https://wwewtech.github.io/litellm-gemini-cascade/)**. Run `python cascade_doctor.py` to validate a config, and `python -m benchmarks.bench_proxy` to measure local proxy overhead.
+
 ---
 
 ## Contents
@@ -49,6 +54,7 @@ This is a bring-your-own-key (BYOK) tool. It does not create accounts, projects,
 - [Configuration](#configuration)
 - [Optional multi-key mode](#optional-multi-key-mode)
 - [Client integration](#client-integration)
+- [Doctor and benchmarks](#doctor-and-benchmarks)
 - [Security](#security)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
@@ -65,10 +71,10 @@ This is a bring-your-own-key (BYOK) tool. It does not create accounts, projects,
 
 The proxy exposes a single model alias, `gemini-free-cascade`, and routes each request in priority order:
 
-1. **Gemini 4 Hydrogen** — strongest reasoning
-2. **Gemini 3.8 Flash** — balanced fallback
-3. **Gemini 3.6 Flash** — balanced fallback
-4. **Gemini 3.5 Flash-Lite** — high daily quota
+1. **Gemini 4 Hydrogen** вЂ” strongest reasoning
+2. **Gemini 3.8 Flash** вЂ” balanced fallback
+3. **Gemini 3.6 Flash** вЂ” balanced fallback
+4. **Gemini 3.5 Flash-Lite** вЂ” high daily quota
 
 The model IDs above are examples from the author's AI Studio account. If your account exposes different IDs, update `config.yaml` and the `TIERS` table in `generate_config.py`, then run the tests.
 
@@ -107,6 +113,7 @@ Start and verify:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\restart-litellm.ps1
 powershell -ExecutionPolicy Bypass -File .\verify-litellm.ps1
+python cascade_doctor.py
 ```
 
 Optional Windows autostart:
@@ -149,6 +156,14 @@ cp .env.example .env
 
 docker compose up -d --build
 docker compose logs -f litellm
+```
+
+Prebuilt multi-arch images are published to GHCR on each release:
+
+```bash
+docker run --rm --env-file .env -p 127.0.0.1:4000:4000 \
+  -v "$PWD/config.yaml:/app/config.yaml:ro" \
+  ghcr.io/wwewtech/litellm-gemini-cascade:latest
 ```
 
 The compose file publishes the proxy on `127.0.0.1:4000` only and mounts `config.yaml` read-only. The container runs as a non-root user, drops Linux capabilities, and enables `no-new-privileges`. If you generated a multi-key config, start with the override so the container can pick it up:
@@ -330,6 +345,29 @@ Full file: [`examples/curl.sh`](examples/curl.sh).
 
 ---
 
+## Doctor and benchmarks
+
+Validate config, environment references, cache/quota settings, and a running proxy:
+
+```bash
+python cascade_doctor.py
+python cascade_doctor.py --offline
+python cascade_doctor.py --json
+```
+
+Measure local proxy overhead with a deterministic upstream, no API calls:
+
+```bash
+python -m benchmarks.bench_proxy --requests 100 --concurrency 8 --markdown
+```
+
+Measured on Windows 11, Python 3.13, 100 requests at concurrency 8: the local
+upstream had p50 7.9 ms; the proxy had p50 112.6 ms (62.8 req/s). This is proxy
+overhead, not Gemini latency. Details and cost notes are in
+[docs/benchmarks.md](docs/benchmarks.md).
+
+---
+
 ## Security
 
 This is a local, single-user proxy, not a hardened multi-tenant gateway.
@@ -450,10 +488,11 @@ Re-run `install-autostart.ps1` after moving the repository, and make sure `.env`
 
 Contributions are welcome: bug reports, docs, client examples, deployment recipes, and tests. Questions and deployment recipes are also welcome in [Discussions](https://github.com/wwewtech/litellm-gemini-cascade/discussions).
 
-Key files: `config.yaml` (default), `generate_config.py` (multi-key), `start-litellm.ps1` (Windows), `docker-compose.yml`, and `tests/`.
+Key files: `config.yaml` (default), `generate_config.py` (multi-key), `cascade_doctor.py` (validation), `start-litellm.ps1` (Windows), `docker-compose.yml`, and `tests/`.
 
 ```powershell
-.\.venv\Scripts\python -m unittest discover -s tests -v
+.\.venv\Scripts\python -m pytest tests -m "not integration" --cov=generate_config --cov=cascade_doctor
+.\.venv\Scripts\python -m pytest tests/integration -v -m integration
 .\.venv\Scripts\litellm --config config.yaml --validate_config
 ```
 
@@ -465,10 +504,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing, and pull request guid
 
 - [x] Four-tier cascade with cache, quota guard, retries, and cooldowns
 - [x] Single-key default and optional multi-key generator
-- [x] Docker Compose, Docker build validation, CI, tests, and secret scanning
+- [x] Docker Compose, GHCR image, docs site, CI, tests, and secret scanning
+- [x] Linux systemd unit
 - [ ] Per-client virtual keys and budgets
 - [ ] Prometheus metrics and request tracing
-- [ ] Native Linux/macOS scripts and a systemd unit
+- [ ] Native Linux/macOS management scripts
 - [ ] Model auto-discovery from the Gemini API
 
 See [ROADMAP.md](ROADMAP.md) for the full list and [CHANGELOG.md](CHANGELOG.md) for release notes.

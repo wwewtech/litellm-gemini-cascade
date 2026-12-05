@@ -1,0 +1,71 @@
+site_name: LiteLLM Gemini Cascade
+site_description: OpenAI-compatible Gemini proxy with four-tier quota-aware failover
+site_url: https://wwewtech.github.io/litellm-gemini-cascade/
+repo_name: wwewtech/litellm-gemini-cascade
+repo_url: https://github.com/wwewtech/litellm-gemini-cascade
+edit_uri: edit/main/docs/
+copyright: MIT licensed
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Configuration: configuration.md
+  - How it works: architecture.md
+  - Clients: clients.md
+  - Doctor: doctor.md
+  - Benchmarks: benchmarks.md
+  - Deployment: deployment.md
+  - Security: security.md
+  - Troubleshooting: troubleshooting.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/wwewtech/litellm-gemini-cascade
+    - icon: fontawesome/brands/docker
+      link: https://github.com/wwewtech/litellm-gemini-cascade/pkgs/container/litellm-gemini-cascade

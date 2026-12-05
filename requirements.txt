@@ -1,2 +1,2 @@
-# LiteLLM proxy with the Gemini provider. Tested with 1.110.2.
+# LiteLLM proxy with the Gemini provider. Tested with 1.111.1.
 litellm[proxy]==1.111.1
