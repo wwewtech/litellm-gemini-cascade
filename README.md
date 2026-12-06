@@ -40,6 +40,10 @@
 
 This is a bring-your-own-key (BYOK) tool. It does not create accounts, projects, or keys for you. One Gemini API key is enough to start.
 
+<img src="assets/demo.gif" alt="Terminal demo: doctor checks, health check, and an OpenAI-compatible chat completion" width="100%" />
+
+*34-second terminal demo: doctor checks, health check, and a chat completion through the local proxy.*
+
 Full documentation: **[wwewtech.github.io/litellm-gemini-cascade](https://wwewtech.github.io/litellm-gemini-cascade/)**. Run `python cascade_doctor.py` to validate a config, and `python -m benchmarks.bench_proxy` to measure local proxy overhead.
 
 ---
