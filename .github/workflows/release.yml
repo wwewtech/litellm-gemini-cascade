@@ -75,10 +75,11 @@ jobs:
           mkdir -p dist
           prefix="litellm-gemini-cascade-${GITHUB_REF_NAME}"
           git archive --format=tar.gz --prefix="$prefix/" -o "dist/${prefix}.tar.gz" HEAD
-          cp config.yaml .env.example docker-compose.yml dist/
-          (cd dist && sha256sum ./* ./.env.example > SHA256SUMS)
+          cp config.yaml docker-compose.yml dist/
+          cp .env.example dist/default.env.example
+          (cd dist && sha256sum ./* > SHA256SUMS)
 
       - name: Upload assets to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "$GITHUB_REF_NAME" dist/* dist/.env.example --clobber
+        run: gh release upload "$GITHUB_REF_NAME" dist/* --clobber
