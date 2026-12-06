@@ -79,8 +79,8 @@ Expected response: an OpenAI-shaped `chat.completion` with
 ## 4. Point a client at it
 
 Use base URL `http://127.0.0.1:4000/v1`, the master key, and the model alias
-`gemini-free-cascade`. See [Clients](clients.md) for OpenAI Python/JavaScript,
-LangChain, Continue, and OpenCode examples.
+`gemini-free-cascade`. See [Clients](clients.md) for Cline, Roo Code, OpenAI
+Python/JavaScript, LangChain, Continue, and OpenCode examples.
 
 ## Optional: more keys
 

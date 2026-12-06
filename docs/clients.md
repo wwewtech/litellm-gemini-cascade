@@ -129,6 +129,37 @@ models:
 The full example lives in
 [`examples/opencode.jsonc`](https://github.com/wwewtech/litellm-gemini-cascade/blob/main/examples/opencode.jsonc).
 
+## Cline
+
+Open Cline's **Settings → API Configuration**, choose **OpenAI Compatible** as
+the API provider, and enter these values:
+
+| Cline setting | Value |
+| --- | --- |
+| API Provider | `OpenAI Compatible` |
+| Base URL | `http://127.0.0.1:4000/v1` |
+| API Key | your `LITELLM_MASTER_KEY` (`sk-local-litellm` in the example `.env`) |
+| Model ID | `gemini-free-cascade` |
+
+Use the LiteLLM master key, not `GEMINI_API_KEY_1`. If you changed
+`LITELLM_MASTER_KEY`, update the API key accordingly. Start the proxy first and
+verify the endpoint with the cURL request above.
+
+## Roo Code
+
+Roo Code exposes the same OpenAI-compatible settings. Open **Settings →
+Providers**, choose **OpenAI Compatible**, and enter:
+
+| Roo Code setting | Value |
+| --- | --- |
+| API Provider | `OpenAI Compatible` |
+| Base URL | `http://127.0.0.1:4000/v1` |
+| API Key | your `LITELLM_MASTER_KEY` |
+| Model ID | `gemini-free-cascade` |
+
+Roo Code may call the model field "Model" or "Model ID"; both accept the alias
+`gemini-free-cascade`. Use the master key here as well, not a Gemini key.
+
 ## Any other client
 
 Choose "OpenAI compatible" or "custom OpenAI endpoint", then set the base URL,
