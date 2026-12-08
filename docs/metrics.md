@@ -88,9 +88,9 @@ sum(rate(litellm_cache_misses_metric_total[$__rate_interval]))
 
 ## Grafana
 
-Import
-[`dashboards/litellm-gemini-cascade.json`](https://github.com/wwewtech/litellm-gemini-cascade/blob/main/dashboards/litellm-gemini-cascade.json)
-in Grafana, then pick the Prometheus data source. The dashboard shows request
+Import `dashboards/litellm-gemini-cascade.json` from the
+[repository](https://github.com/wwewtech/litellm-gemini-cascade) in Grafana,
+then pick the Prometheus data source. The dashboard shows request
 and error rates, quota rejections, fallback and cooldown activity, p95 latency,
 cache hits, remaining quota, and deployment state.
 
