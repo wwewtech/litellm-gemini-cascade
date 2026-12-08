@@ -106,6 +106,21 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn("AQ.", text)
         self.assertNotIn("AIza", text)
 
+    def test_metrics_are_opt_in(self) -> None:
+        data = yaml.safe_load(generate_config.render(1))
+        self.assertNotIn("callbacks", data["litellm_settings"])
+
+    def test_metrics_block(self) -> None:
+        data = yaml.safe_load(generate_config.render(2, metrics=True))
+        settings = data["litellm_settings"]
+        self.assertEqual(settings["callbacks"], ["prometheus"])
+        self.assertIs(settings["require_auth_for_metrics_endpoint"], True)
+        self.assertEqual(
+            settings["prometheus_exclude_labels"],
+            list(generate_config.PROMETHEUS_EXCLUDE_LABELS),
+        )
+        self.assertEqual(len(data["model_list"]), 8)
+
 
 class CommandLineTests(unittest.TestCase):
     def test_main_writes_explicit_key_count(self) -> None:
@@ -122,6 +137,25 @@ class CommandLineTests(unittest.TestCase):
                 self.assertEqual(generate_config.main(), 0)
             data = yaml.safe_load(output.read_text(encoding="utf-8"))
             self.assertEqual(len(data["model_list"]), 8)
+            self.assertNotIn("callbacks", data["litellm_settings"])
+
+    def test_main_enables_metrics(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "config.yaml"
+            argv = [
+                "generate_config.py",
+                "--keys",
+                "1",
+                "--metrics",
+                "--output",
+                str(output),
+            ]
+            with mock.patch.object(sys, "argv", argv):
+                self.assertEqual(generate_config.main(), 0)
+            data = yaml.safe_load(output.read_text(encoding="utf-8"))
+            self.assertEqual(
+                data["litellm_settings"]["callbacks"], ["prometheus"]
+            )
 
     def test_main_reads_keys_from_env(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

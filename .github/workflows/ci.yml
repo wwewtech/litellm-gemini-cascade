@@ -41,6 +41,17 @@ jobs:
           assert len(d['model_list']) == 24, len(d['model_list']);
           assert sorted({m['litellm_params']['order'] for m in d['model_list']}) == [1,2,3,4];
           print('generated config OK')"
+      - name: Generate metrics config
+        run: python generate_config.py --keys 1 --metrics --output config.generated.metrics.ci.yaml
+      - name: Validate metrics YAML
+        run: >-
+          python -c "import yaml;
+          d=yaml.safe_load(open('config.generated.metrics.ci.yaml', encoding='utf-8'));
+          s=d['litellm_settings'];
+          assert s['callbacks'] == ['prometheus'], s;
+          assert s['require_auth_for_metrics_endpoint'] is True, s;
+          assert s['prometheus_exclude_labels'] == ['client_ip','user_agent','end_user','user','user_email'], s;
+          print('metrics config OK')"
 
   compatibility:
     name: Python compatibility
@@ -121,6 +132,13 @@ jobs:
         run: |
           python generate_config.py --keys 6 --output config.generated.ci.yaml
           litellm --config config.generated.ci.yaml --validate_config
+      - name: Validate metrics config
+        env:
+          GEMINI_API_KEY_1: test-key
+          LITELLM_MASTER_KEY: test-key
+        run: |
+          python generate_config.py --keys 1 --metrics --output config.generated.metrics.ci.yaml
+          litellm --config config.generated.metrics.ci.yaml --validate_config
 
   docker:
     name: Docker build
@@ -158,6 +176,29 @@ jobs:
       - name: Stop smoke container
         if: always()
         run: docker rm -f litellm-ci || true
+      - name: Smoke test metrics endpoint
+        run: |
+          python generate_config.py --keys 1 --metrics --output config.generated.metrics.ci.yaml
+          docker run -d --name litellm-metrics-ci \
+            -e GEMINI_API_KEY_1=test-key \
+            -e LITELLM_MASTER_KEY=test-key \
+            -v "$PWD/config.generated.metrics.ci.yaml:/app/config.generated.yaml:ro" \
+            -p 4000:4000 \
+            litellm-gemini-cascade:ci
+          for i in $(seq 1 30); do
+            echo "Waiting for proxy (attempt $i/30)"
+            if curl -fsS http://127.0.0.1:4000/health/liveliness; then
+              break
+            fi
+            sleep 2
+          done
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:4000/metrics/)
+          test "$code" = "401" || test "$code" = "403"
+          curl -fsS -H "Authorization: Bearer test-key" \
+            http://127.0.0.1:4000/metrics/ | grep -q "# HELP"
+      - name: Stop metrics smoke container
+        if: always()
+        run: docker rm -f litellm-metrics-ci || true
       - name: Validate compose files
         run: |
           cp .env.example .env

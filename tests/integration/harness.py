@@ -35,10 +35,17 @@ def _tail(path: Path, lines: int = 40) -> str:
 
 
 class ProxyHarness:
-    def __init__(self, workdir: Path, cooldown: int = 60) -> None:
+    def __init__(
+        self,
+        workdir: Path,
+        cooldown: int = 60,
+        *,
+        enable_metrics: bool = False,
+    ) -> None:
         self.workdir = Path(workdir)
         self.workdir.mkdir(parents=True, exist_ok=True)
         self.cooldown = cooldown
+        self.enable_metrics = enable_metrics
         self.fake_port = free_port()
         self.proxy_port = free_port()
         self.fake_url = f"http://127.0.0.1:{self.fake_port}"
@@ -111,6 +118,19 @@ class ProxyHarness:
                 }
             )
 
+        litellm_settings: dict[str, Any] = {
+            "cache": True,
+            "cache_params": {"type": "local", "ttl": 60},
+            "request_timeout": 10,
+        }
+        if self.enable_metrics:
+            litellm_settings.update(
+                {
+                    "callbacks": ["prometheus"],
+                    "require_auth_for_metrics_endpoint": True,
+                }
+            )
+
         config = {
             "model_list": model_list,
             "router_settings": {
@@ -127,11 +147,7 @@ class ProxyHarness:
                 },
                 "enable_pre_call_checks": True,
             },
-            "litellm_settings": {
-                "cache": True,
-                "cache_params": {"type": "local", "ttl": 60},
-                "request_timeout": 10,
-            },
+            "litellm_settings": litellm_settings,
             "general_settings": {"master_key": MASTER_KEY},
         }
         (self.workdir / "config.yaml").write_text(
@@ -263,3 +279,9 @@ class ProxyHarness:
 
     def health(self) -> httpx.Response:
         return self.client.get(self.proxy_url + "/health/liveliness")
+
+    def scrape_metrics(self, auth: str | None = MASTER_KEY) -> httpx.Response:
+        headers = {"Authorization": f"Bearer {auth}"} if auth is not None else {}
+        return self.client.get(
+            self.proxy_url + "/metrics/", headers=headers, follow_redirects=True
+        )

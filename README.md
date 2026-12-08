@@ -59,6 +59,7 @@ Full documentation: **[wwewtech.github.io/litellm-gemini-cascade](https://wwewte
 - [Optional multi-key mode](#optional-multi-key-mode)
 - [Client integration](#client-integration)
 - [Doctor and benchmarks](#doctor-and-benchmarks)
+- [Metrics](docs/metrics.md)
 - [Security](#security)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
@@ -82,7 +83,7 @@ The proxy exposes a single model alias, `gemini-free-cascade`, and routes each r
 
 The model IDs above are examples from the author's AI Studio account. If your account exposes different IDs, update `config.yaml` and the `TIERS` table in `generate_config.py`, then run the tests.
 
-The proxy exposes `/v1/chat/completions` and `/v1/models`; health checks use `/health/liveliness`.
+The proxy exposes `/v1/chat/completions` and `/v1/models`; health checks use `/health/liveliness`. Opt-in Prometheus metrics are served at `/metrics` with Bearer auth when generated with `--metrics`; see [Metrics](docs/metrics.md).
 
 The shipped `config.yaml` uses **one key and four deployments**. If you add more keys, each tier gets one deployment per key and LiteLLM load-balances within the tier. Keep every deployment in a tier on the same `order` value; a unique order per key creates 4xN fallback levels and can exhaust LiteLLM's fallback budget.
 
@@ -511,7 +512,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing, and pull request guid
 - [x] Docker Compose, GHCR image, docs site, CI, tests, and secret scanning
 - [x] Linux systemd unit
 - [ ] Per-client virtual keys and budgets
-- [ ] Prometheus metrics and request tracing
+- [x] Prometheus metrics (opt-in, Bearer-authenticated)
+- [ ] Request tracing
 - [ ] Native Linux/macOS management scripts
 - [ ] Model auto-discovery from the Gemini API
 
