@@ -70,7 +70,8 @@ fallback to the next order; successful responses are cached. See
 ## Project status
 
 The project is actively maintained. The core proxy, Windows scripts, Docker
-image, tests, and docs are stable. Per-client virtual keys and metrics are on the
+image, tests, and docs are stable. Opt-in Prometheus metrics are available (see
+[Metrics](metrics.md)); per-client virtual keys are on the
 [roadmap](https://github.com/wwewtech/litellm-gemini-cascade/blob/main/ROADMAP.md).
 
 ## Responsible use

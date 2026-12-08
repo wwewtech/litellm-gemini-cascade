@@ -30,8 +30,9 @@ This is a local, single-user proxy. It is not a hardened multi-tenant gateway.
   proxy and add network access controls.
 - All clients share one master key. Per-client virtual keys and budgets are on
   the roadmap; until then, do not treat this as a public gateway.
-- Do not expose the LiteLLM admin UI or metrics endpoints without
-  authentication.
+- `/metrics` requires `Authorization: Bearer $LITELLM_MASTER_KEY` by default.
+  Keep it enabled, and do not expose the LiteLLM admin UI or metrics endpoints
+  without authentication.
 
 ## Logs and data
 

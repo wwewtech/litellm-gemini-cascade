@@ -9,11 +9,12 @@
 - [x] Real-proxy integration tests with a deterministic fake upstream
 - [x] Config doctor, proxy benchmark, docs site, and GHCR release images
 - [x] Examples, Linux systemd unit, and community health files
+- [x] Opt-in Prometheus metrics and a Grafana dashboard
 
 ## Next
 
 - [ ] Per-client virtual keys and budgets
-- [ ] Prometheus metrics and request tracing
+- [ ] Request tracing
 - [ ] Native Linux/macOS start/stop scripts
 - [ ] Model auto-discovery from the Gemini API
 - [ ] Optional Redis-backed cache and rate limits for multi-instance setups

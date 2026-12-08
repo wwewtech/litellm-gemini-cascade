@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Opt-in Prometheus metrics via `generate_config.py --metrics`, with Bearer
+  authentication for `/metrics` and bounded label cardinality.
+- Grafana dashboard (`dashboards/litellm-gemini-cascade.json`) and metrics docs.
+- Integration coverage for metrics authentication and cascade telemetry.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added

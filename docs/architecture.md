@@ -21,6 +21,7 @@ The same proxy also exposes:
 | `POST /v1/chat/completions` | Chat completions, including streaming. |
 | `GET /v1/models` | Lists the public model alias. |
 | `GET /health/liveliness` | Liveness probe used by Docker and clients. |
+| `GET /metrics` | Opt-in Prometheus metrics; Bearer master key required. |
 
 ## Fallback matrix
 
