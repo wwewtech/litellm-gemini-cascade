@@ -1,5 +1,5 @@
 # LiteLLM proxy with the Gemini provider. Tested with 1.112.2.
-litellm[proxy]==1.112.2
+litellm[proxy]==1.112.3
 
 # Prometheus callback for the opt-in /metrics endpoint.
 # litellm[proxy] does not install it, but LiteLLM requires it at startup.
